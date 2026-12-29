@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/forms";
 import { Mark } from "@/components/mark";
@@ -28,17 +27,6 @@ export default async function LoginPage() {
           <Card>
             <LoginForm />
           </Card>
-          <p className="mt-4 text-center text-xs text-stone-500">
-            L&apos;accès se fait uniquement sur invitation.
-            <br />
-            Démo admin : <span className="font-medium">admin@pointvente.local</span> /{" "}
-            <span className="font-medium">Admin1234</span>
-          </p>
-          <p className="mt-2 text-center text-xs text-stone-400">
-            <Link href="/inscription" className="underline">
-              J&apos;ai un lien d&apos;invitation
-            </Link>
-          </p>
         </div>
       </div>
     </PublicFrame>
