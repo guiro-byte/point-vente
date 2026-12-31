@@ -22,6 +22,9 @@ export function NewCommandeButton({
   title = "Nouvelle commande",
   returnTo = "commandes",
   submitLabel,
+  recordedBy,
+  catalogHref,
+  suppliersHref,
 }: {
   suppliers: { id: string; name: string }[];
   products: CatalogProduct[];
@@ -29,6 +32,9 @@ export function NewCommandeButton({
   title?: string;
   returnTo?: "commandes" | "achats" | "approvisionnements";
   submitLabel?: string;
+  recordedBy?: string;
+  catalogHref?: string;
+  suppliersHref?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -40,18 +46,15 @@ export function NewCommandeButton({
       </Button>
       {open ? (
         <CommandeModal title={title} onClose={() => setOpen(false)}>
-          {suppliers.length === 0 || products.length === 0 ? (
-            <p className="text-sm text-stone-600">
-              Ajoutez d&apos;abord un fournisseur et au moins une boisson.
-            </p>
-          ) : (
-            <PurchaseForm
-              suppliers={suppliers}
-              products={products}
-              returnTo={returnTo}
-              submitLabel={submitLabel}
-            />
-          )}
+          <PurchaseForm
+            suppliers={suppliers}
+            products={products}
+            returnTo={returnTo}
+            submitLabel={submitLabel}
+            recordedBy={recordedBy}
+            catalogHref={catalogHref}
+            suppliersHref={suppliersHref}
+          />
         </CommandeModal>
       ) : null}
     </>

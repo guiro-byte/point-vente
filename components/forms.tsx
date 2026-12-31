@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useId, useState } from "react";
 import { loginAction, signupAction } from "@/lib/actions/auth";
 import { createInvoiceAction, createPaymentReceiptAction } from "@/lib/actions/invoices";
@@ -510,36 +511,91 @@ export function PurchaseForm({
   products,
   returnTo,
   submitLabel = "Créer la commande",
+  recordedBy,
+  catalogHref,
+  suppliersHref,
 }: {
   suppliers: { id: string; name: string }[];
   products: CatalogProduct[];
   returnTo?: "commandes" | "achats" | "approvisionnements";
   submitLabel?: string;
+  recordedBy?: string;
+  catalogHref?: string;
+  suppliersHref?: string;
 }) {
   const [state, action, pending] = useActionState(createPurchaseOrderAction, undefined);
+  const canSubmit = suppliers.length > 0 && products.length > 0;
+
   return (
     <form action={action} className="space-y-4">
       {returnTo ? <input type="hidden" name="returnTo" value={returnTo} /> : null}
+      {recordedBy ? (
+        <p className="text-sm text-stone-500">
+          Enregistré par{" "}
+          <span className="font-semibold text-brand">{recordedBy}</span>
+        </p>
+      ) : null}
       <FieldError message={state?.error} />
       <div>
-        <Label>Fournisseur</Label>
-        <Select name="supplierId" required defaultValue={suppliers[0]?.id}>
-          {suppliers.map((supplier) => (
-            <option key={supplier.id} value={supplier.id}>
-              {supplier.name}
-            </option>
-          ))}
-        </Select>
+        <Label htmlFor="supplierId">Fournisseur</Label>
+        {suppliers.length === 0 ? (
+          <p className="rounded-xl bg-background px-3 py-3 text-sm text-stone-600">
+            Aucun fournisseur actif.
+            {suppliersHref ? (
+              <>
+                {" "}
+                <Link href={suppliersHref} className="font-semibold text-copper">
+                  Ajouter un fournisseur
+                </Link>
+              </>
+            ) : null}
+          </p>
+        ) : (
+          <Select
+            id="supplierId"
+            name="supplierId"
+            required
+            defaultValue={suppliers[0]?.id}
+          >
+            {suppliers.map((supplier) => (
+              <option key={supplier.id} value={supplier.id}>
+                {supplier.name}
+              </option>
+            ))}
+          </Select>
+        )}
       </div>
       <div>
-        <Label>Lignes (casiers / cartons)</Label>
-        <LineEditor products={products} />
+        <Label>Produits (casiers / cartons)</Label>
+        {products.length === 0 ? (
+          <p className="rounded-xl bg-background px-3 py-3 text-sm text-stone-600">
+            Aucune boisson au catalogue.
+            {catalogHref ? (
+              <>
+                {" "}
+                <Link href={catalogHref} className="font-semibold text-copper">
+                  Ajouter une boisson
+                </Link>
+              </>
+            ) : (
+              " Demandez à un administrateur d'ajouter des boissons."
+            )}
+          </p>
+        ) : (
+          <LineEditor products={products} />
+        )}
       </div>
       <div>
-        <Label>Notes</Label>
-        <Textarea name="notes" />
+        <Label htmlFor="notes">Notes</Label>
+        <Textarea
+          id="notes"
+          name="notes"
+          placeholder="Référence fournisseur, n° de bon…"
+        />
       </div>
-      <Button disabled={pending}>{pending ? "Enregistrement…" : submitLabel}</Button>
+      <Button disabled={pending || !canSubmit}>
+        {pending ? "Enregistrement…" : submitLabel}
+      </Button>
     </form>
   );
 }

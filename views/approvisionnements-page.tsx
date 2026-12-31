@@ -83,18 +83,26 @@ export default async function ApprovisionnementsPage() {
         eyebrow="Approvisionnement"
         title="Approvisionnements"
         description="Enregistrez un achat fournisseur, puis suivez les commandes en cours et livrées."
+        actions={
+          <NewCommandeButton
+            suppliers={suppliers}
+            products={products}
+            label="Nouvel Approvisionnement"
+            title="Nouvel approvisionnement"
+            returnTo="approvisionnements"
+            submitLabel="Enregistrer l'approvisionnement"
+            recordedBy={fullName(user)}
+            catalogHref={
+              user.role === "VENDEUR" ? undefined : pathFor(user.role, "/produits")
+            }
+            suppliersHref={
+              user.role === "VENDEUR"
+                ? undefined
+                : pathFor(user.role, "/fournisseurs")
+            }
+          />
+        }
       />
-
-      <div className="mb-6">
-        <NewCommandeButton
-          suppliers={suppliers}
-          products={products}
-          label="Nouvel Approvisionnement"
-          title="Nouvel approvisionnement"
-          returnTo="approvisionnements"
-          submitLabel="Créer l'approvisionnement"
-        />
-      </div>
 
       <Card className="mb-6">
         <SectionTitle

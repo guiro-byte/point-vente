@@ -25,7 +25,7 @@ export default async function VendeurDashboardPage() {
     <div className="pb-6">
       <DashboardHero
         eyebrow="Livraisons"
-        title="Tableau de bord vendeur"
+        title="Tableau de bord Facturier"
         greeting={`Bonjour ${user.firstName}. Prenez les commandes, livrez les boissons et consultez le stock.`}
         tone="seller"
       >
